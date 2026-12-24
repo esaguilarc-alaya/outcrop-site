@@ -133,6 +133,33 @@ method_body = fill(method, lambda n: "", "/sign-in", CFG.get("earlyAccessUrl") o
 </body>
 </html>
 """)
+LABELS_DESCRIPTION = ("What the labels mean: every Outcrop label is shown with the words from your story that earned it, "
+                      "so you, or anyone you share it with, can see exactly why.")
+labels_src = (SRC / "labels.html").read_text()
+(SITE / "labels").mkdir()
+labels_body = fill(labels_src, lambda n: "", "/sign-in", CFG.get("earlyAccessUrl") or "../#early-access", "", lambda f: "", method="../methodology/", home="../")
+(SITE / "labels" / "index.html").write_text(f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What the labels mean · Outcrop</title>
+<meta name="description" content="{LABELS_DESCRIPTION}">
+<meta property="og:title" content="What the labels mean · Outcrop">
+<meta property="og:description" content="{LABELS_DESCRIPTION}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://outcrop.me/labels/">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/config.js"></script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+{labels_body}
+</body>
+</html>
+""")
 (SITE / "robots.txt").write_text("User-agent: *\nAllow: /\n")
 # GitHub Pages: the custom domain, and no Jekyll processing.
 (SITE / "CNAME").write_text("outcrop.me\n")
